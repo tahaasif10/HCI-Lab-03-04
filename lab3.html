@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3: Interactive Button 1</title>
+</head>
+<body>
+    <h1>Interactive Button 1</h1>
+    <button id="mainButton">Submit</button>
+
+    <!-- This is the result div that demonstrates poor mapping -->
+    <div id="result"></div>
+
+    <script>
+        const button = document.getElementById('mainButton');
+        const result = document.getElementById('result');
+        let count = 0;
+        const LIMIT = 5;
+
+        button.addEventListener('click', () => {
+            if (count < LIMIT) {
+                count++;
+                
+                // Immediate feedback sensation (100ms timing is handled by CSS transition + active state)
+                // But we can also force a slight delay in logic or just update immediately
+                
+                result.textContent = `Processed ${count} time${count > 1 ? 's' : ''}`;
+                result.style.display = 'block';
+
+                if (count >= LIMIT) {
+                    button.disabled = true;
+                    button.textContent = 'Locked';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

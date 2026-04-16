@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4: Interactive Button 2</title>
+</head>
+<body>
+    <h1>Interactive Button 2</h1>
+    <p>Notice the mapping and the feedback duration.</p>
+    
+    <button id="clickBtn">Click me</button>
+
+    <div id="statusDiv">
+        <div>Operation Status</div>
+        <div id="statusText">Ready</div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('clickBtn');
+        const statusDiv = document.getElementById('statusDiv');
+        const statusText = document.getElementById('statusText');
+        let count = 0;
+        const LIMIT = 5;
+
+        btn.addEventListener('click', () => {
+            if (count < LIMIT) {
+                count++;
+                
+                // Add "pressed" state for 2000ms (Gulf of Evaluation demo)
+                btn.classList.add('pressed');
+                btn.disabled = true;
+
+                // Immediate partial update
+                statusDiv.style.display = 'block';
+                statusText.textContent = `Processing...`;
+
+                setTimeout(() => {
+                    btn.classList.remove('pressed');
+                    
+                    if (count < LIMIT) {
+                        btn.disabled = false;
+                    }
+
+                    statusText.textContent = `Processed ${count} time${count > 1 ? 's' : ''}`;
+                    
+                    if (count >= LIMIT) {
+                        btn.disabled = true;
+                        btn.textContent = 'Limit Reached';
+                        statusText.textContent += ' (Constraint Active)';
+                    }
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
